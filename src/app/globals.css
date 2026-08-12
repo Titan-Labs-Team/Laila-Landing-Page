@@ -13,6 +13,8 @@
   --color-wood: #ede4d6;
   --color-wood-dark: #d9c9ae;
   --color-wood-deep: #b79f7c;
+
+  --page-gutter: clamp(1.5rem, 8vw, 10rem);
 }
 
 @theme inline {
@@ -33,7 +35,100 @@
   --color-wood-deep: var(--color-wood-deep);
 }
 
+@utility container-page {
+  margin-inline: auto;
+  max-width: 1480px;
+  padding-inline: var(--page-gutter);
+}
+
+@utility px-page {
+  padding-inline: var(--page-gutter);
+}
+
+@utility bg-grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, -28px) scale(1.08);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-26px, 20px) scale(1.06);
+  }
+}
+
+@utility animate-float-a {
+  animation: float-a 13s ease-in-out infinite;
+}
+
+@utility animate-float-b {
+  animation: float-b 15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b {
+    animation: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
